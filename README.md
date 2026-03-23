@@ -40,7 +40,7 @@ Example `mcp.json` entry:
 			"type": "stdio"
 		}
 	}
-	}
+}
 ```
 
 ## Run
@@ -86,8 +86,6 @@ Returns:
 - `url`: Canonicalized spec URL
 - `title`, `version`, `description`
 - `totalOperations`, `totalPaths`
-- `validationWarnings`: Up to the first 10 validation warnings
-- `hasValidationWarnings`
 
 Typical use:
 
@@ -295,15 +293,6 @@ Cache keys are based on the canonical URL, not the raw input string.
 - External refs and cross-file refs are not supported.
 - Circular refs are detected and reported.
 - `childRefDepth` expands nested refs inline so clients do not have to resolve every child ref separately.
-
-## Validation Behavior
-
-This server uses best-effort loading.
-
-- Invalid or imperfect OpenAPI documents may still load successfully.
-- Validation issues are returned as warnings instead of blocking the whole spec whenever possible.
-
-This is useful for real-world Swagger and OpenAPI documents that are usable in practice but not perfectly valid.
 
 ## Configuration
 

@@ -59,8 +59,6 @@ function buildSpecSummary(snapshot: SpecSnapshot) {
     description: snapshot.document.info?.description,
     totalOperations: snapshot.operations.length,
     totalPaths: snapshot.paths.length,
-    validationWarnings: snapshot.validationWarnings.slice(0, 10),
-    hasValidationWarnings: snapshot.validationWarnings.length > 0,
   };
 }
 
@@ -335,7 +333,7 @@ server.registerTool(
   'openapi_load_spec',
   {
     title: 'Load OpenAPI Spec',
-    description: 'Load or refresh one remote OpenAPI document so it can be searched and inspected. Use this first. The server accepts JSON or YAML, normalizes the document, records validation warnings, builds search indexes, and stores the result in cache.',
+    description: 'Load or refresh one remote OpenAPI document so it can be searched and inspected. Use this first. The server accepts JSON or YAML, normalizes the document, builds search indexes, and stores the result in cache.',
     inputSchema: z.object({
       url: z.url().describe('Remote OpenAPI document URL. Only http and https are allowed. The source can be JSON or YAML.'),
       forceRefresh: z.boolean().optional().describe('When true, ignore the current cached copy and fetch the source URL again before rebuilding the cached snapshot.'),
@@ -356,12 +354,7 @@ server.registerTool(
 
     const snapshot = await loader.loadFromUrl(url, options);
     const summary = buildSpecSummary(snapshot);
-    return makeTextResult(
-      summary.hasValidationWarnings
-        ? `Loaded ${summary.title} (${summary.version}) with ${summary.validationWarnings.length} validation warning(s).`
-        : `Loaded ${summary.title} (${summary.version}).`,
-      summary,
-    );
+    return makeTextResult(`Loaded ${summary.title} (${summary.version}).`, summary);
   },
 );
 
